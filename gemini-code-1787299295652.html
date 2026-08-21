@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif PAI dan Budi Pekerti - Ilmu Mawaris</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ==========================================================================
+           1. CSS VARIABLES & THEMING (Navy Theme & Glassmorphism)
+           ========================================================================== */
+        :root {
+            /* Palette Navy Light Mode Default */
+            --primary: #1e3a8a;       /* Deep Navy */
+            --primary-light: #3b82f6; /* Bright Blue */
+            --primary-dark: #0f172a;  /* Dark Slate */
+            --accent: #f59e0b;         /* Amber / Gold */
+            --accent-hover: #d97706;
+            
+            --bg-main: #f0f4f8;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            
+            /* Glassmorphism Variables */
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            
+            --card-bg: #ffffff;
+            --sidebar-bg: #1e3a8a;
+            --sidebar-text: #ffffff;
+            
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 16px;
+        }
+
+        /* Dark Mode Theme Variables */
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-dark: #020617;
+            --accent: #f59e0b;
+            
+            --bg-main: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            
+            --glass-bg: rgba(15, 23, 42, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            
+            --card-bg: #1e293b;
+            --sidebar-bg: #020617;
+            --sidebar-text: #f8fafc;
+        }
+
+        /* Reset & Global Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Utility Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 4px;
+        }
+
+        /* ==========================================================================
+           2. LOGIN / AUTH SCREEN
+           ========================================================================== */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #1e40af 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            color: white;
+            animation: fadeInScale 0.5s ease-out;
+        }
+
+        .login-header i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .login-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #0f172a;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn-accent:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           3. MAIN LAYOUT (Header, Sidebar, Main Content, Footer)
+           ========================================================================== */
+        #app-container {
+            display: none; /* Shown after successful login */
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Component */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .toggle-sidebar-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .toggle-sidebar-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .brand-title h1 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .brand-title p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .theme-toggle-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .user-profile-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.75rem;
+            background: rgba(30, 58, 138, 0.1);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Sidebar Component */
+        .app-body {
+            display: flex;
+            flex: 1;
+            position: relative;
+        }
+
+        sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            z-index: 990;
+            flex-shrink: 0;
+        }
+
+        sidebar.collapsed {
+            margin-left: -260px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 1rem 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-menu li a {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            padding: 0.875rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar-menu li a:hover,
+        .sidebar-menu li a.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.1);
+            border-left-color: var(--accent);
+        }
+
+        .sidebar-menu li a i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* Overall Progress Widget in Sidebar */
+        .sidebar-progress {
+            padding: 1.25rem;
+            margin: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Main View Container */
+        main {
+            flex: 1;
+            padding: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        /* Breadcrumb Navigation */
+        .breadcrumb-wrapper {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .breadcrumb-wrapper i {
+            margin: 0 0.5rem;
+            font-size: 0.7rem;
+        }
+
+        /* Section View Visibility */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* Footer Component */
+        footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--glass-border);
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: auto;
+        }
+
+        /* ==========================================================================
+           4. CARD LAYOUTS & UI COMPONENTS
+           ========================================================================== */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--glass-shadow);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card-header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+            padding-bottom: 0.75rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.25rem;
+        }
+
+        /* Interactive Dashboard Cards */
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.25rem;
+            border-radius: var(--border-radius);
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: rgba(30, 58, 138, 0.1);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* ==========================================================================
+           5. GAME, QUIZ & EVALUATION SPECIFIC UI
+           ========================================================================== */
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 12px;
+            background: var(--card-bg);
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary-light);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--primary);
+            background: rgba(30, 58, 138, 0.1);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .quiz-option.incorrect {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+        }
+
+        .quiz-timer {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Level Selector Badges */
+        .level-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .level-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.05);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .level-badge.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .level-badge.locked {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Floating Scroll-to-Top Button */
+        #scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        #scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Toast Notifications */
+        #toast-container {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .toast {
+            padding: 0.875rem 1.25rem;
+            border-radius: 10px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+            border-left: 4px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            animation: slideInLeft 0.3s ease-out;
+        }
+
+        .toast.success { border-left-color: var(--success); }
+        .toast.danger { border-left-color: var(--danger); }
+        .toast.warning { border-left-color: var(--warning); }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            padding: 1rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-body {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.3);
+            text-align: center;
+            transform: translateY(20px);
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active .modal-body {
+            transform: translateY(0);
+        }
+
+        /* Mawaris Interactive Calculator Form */
+        .calc-box {
+            background: rgba(30, 58, 138, 0.03);
+            border: 1px dashed var(--primary-light);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Responsive Mobile Layout Fixes */
+        @media (max-width: 768px) {
+            sidebar {
+                position: fixed;
+                top: 60px;
+                bottom: 0;
+                left: 0;
+                box-shadow: 10px 0 20px rgba(0,0,0,0.2);
+            }
+
+            sidebar.collapsed {
+                margin-left: -260px;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         AUTHENTICATION / LOGIN SCREEN
+         ========================================================================== -->
+    <div id="login-screen">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <h2>Media Pembelajaran PAI</h2>
+                <p>Ilmu Mawaris (Hukum Waris Islam) - Kelas XII</p>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-user"></i> Nama Lengkap Siswa</label>
+                    <input type="text" id="login-name" class="form-control" placeholder="Masukkan nama anda..." required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-school"></i> Sekolah Asal</label>
+                    <input type="text" id="login-school" class="form-control" placeholder="Contoh: SMAN 1 Lumajang" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-key"></i> PIN Akses Media (Std: 123456)</label>
+                    <input type="password" id="login-pin" class="form-control" placeholder="Masukkan PIN 6 digit" maxlength="6" required>
+                </div>
+                <button type="submit" class="btn btn-accent">
+                    <i class="fa-solid fa-right-to-bracket"></i> Masuk Pembelajaran
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MAIN APPLICATION STRUCTURE
+         ========================================================================== -->
+    <div id="app-container">
+        
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <button class="toggle-sidebar-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="brand-title">
+                    <h1>PAI & Budi Pekerti XII</h1>
+                    <p>Materi Ilmu Mawaris</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="theme-toggle-btn" onclick="toggleTheme()" title="Mode Gelap/Terang">
+                    <i class="fa-solid fa-moon" id="theme-icon"></i>
+                </button>
+                <div class="user-profile-badge">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span id="user-display-name">Siswa</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- Sidebar -->
+            <sidebar id="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="nav-link active" onclick="navigateTo('beranda')"><i class="fa-solid fa-house"></i> Beranda</a></li>
+                    <li><a href="#" class="nav-link" onclick="navigateTo('petunjuk')"><i class="fa-solid fa-circle-info"></i> Petunjuk</a></li>
+                    <li><a href="#" class="nav-link" onclick="navigateTo('materi')"><i class="fa-solid fa-book-open"></i> Materi Interaktif</a></li>
+                    <li><a href="#" class="nav-link" onclick="navigateTo('game')"><i class="fa-solid fa-gamepad"></i> Quiz Game (5 Level)</a></li>
+                    <li><a href="#" class="nav-link" onclick="navigateTo('latihan')"><i class="fa-solid fa-pen-to-square"></i> Latihan Soal</a></li>
+                    <li><a href="#" class="nav-link" onclick="navigateTo('evaluasi')"><i class="fa-solid fa-clipboard-check"></i> Evaluasi</a></li>
+                    <li><a href="#" class="nav-link" onclick="navigateTo('ringkasan')"><i class="fa-solid fa-file-contract"></i> Ringkasan</a></li>
+                    <li><a href="#" class="nav-link" onclick="navigateTo('referensi')"><i class="fa-solid fa-bookmark"></i> Referensi</a></li>
+                    <li><a href="#" class="nav-link" onclick="navigateTo('profil')"><i class="fa-solid fa-id-card"></i> Profil Penyusun</a></li>
+                </ul>
+
+                <div class="sidebar-progress">
+                    <div class="sidebar-progress-header">
+                        <span>Progress Belajar</span>
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progress-bar"></div>
+                    </div>
+                </div>
+            </sidebar>
+
+            <!-- Main Interactive Content View -->
+            <main>
+                <!-- Breadcrumb -->
+                <div class="breadcrumb-wrapper">
+                    <span id="bc-parent">PAI XII</span>
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span id="bc-current" style="font-weight:600; color:var(--primary);">Beranda</span>
+                </div>
+
+                <!-- 1. BERANDA VIEW -->
+                <section id="view-beranda" class="view-section active">
+                    <div class="card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); color: white;">
+                        <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Selamat Datang di Media Pembelajaran Mawaris</h2>
+                        <p style="opacity: 0.9; margin-bottom: 1.5rem;">Memahami Konsep, Urgensi, dan Tata Cara Pembagian Waris Sesuai Syariat Islam.</p>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <button class="btn" style="background: var(--accent); color:#0f172a;" onclick="navigateTo('materi')">
+                                <i class="fa-solid fa-play"></i> Mulai Belajar
+                            </button>
+                            <button class="btn" style="background: rgba(255,255,255,0.2); color:white;" onclick="navigateTo('petunjuk')">
+                                <i class="fa-solid fa-circle-question"></i> Petunjuk Penggunaan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+                            <div>
+                                <h4 style="font-size:0.85rem; color:var(--text-muted);">Tujuan Pembelajaran 1</h4>
+                                <p style="font-weight:600; font-size:0.95rem;">Menerapkan konsep dasar & urgensi ilmu mawaris</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                            <div>
+                                <h4 style="font-size:0.85rem; color:var(--text-muted);">Tujuan Pembelajaran 2</h4>
+                                <p style="font-weight:600; font-size:0.95rem;">Merefleksikan & mengimplementasikan prinsip waris</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa-solid fa-trophy"></i></div>
+                            <div>
+                                <h4 style="font-size:0.85rem; color:var(--text-muted);">Skor Evaluasi Terbaik</h4>
+                                <p style="font-weight:600; font-size:0.95rem;" id="dashboard-high-score">0 / 100</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. PETUNJUK VIEW -->
+                <section id="view-petunjuk" class="view-section">
+                    <div class="card">
+                        <div class="card-header-title">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>Petunjuk Penggunaan Media</span>
+                        </div>
+                        <div class="grid-2">
+                            <div>
+                                <h3><i class="fa-solid fa-list-check" style="color:var(--accent);"></i> Alur Pembelajaran</h3>
+                                <ol style="margin-left: 1.25rem; line-height: 1.8; margin-top:0.5rem;">
+                                    <li>Pelajari seluruh materi pada menu <strong>Materi Interaktif</strong>.</li>
+                                    <li>Uji pemahaman awal Anda melalui <strong>Quiz Game (5 Level)</strong>.</li>
+                                    <li>Kerjakan <strong>Latihan Soal</strong> untuk mengasah analisis kasus pembagian harta.</li>
+                                    <li>Uji kompetensi akhir pada menu <strong>Evaluasi</strong>.</li>
+                                </ol>
+                            </div>
+                            <div>
+                                <h3><i class="fa-solid fa-sliders" style="color:var(--accent);"></i> Fitur Navigasi</h3>
+                                <ul style="margin-left: 1.25rem; line-height: 1.8; margin-top:0.5rem;">
+                                    <li>Gunakan tombol <strong>Mode Gelap/Terang</strong> di header untuk kenyamanan mata.</li>
+                                    <li>Progress belajar Anda tersimpan otomatis secara lokal di perangkat.</li>
+                                    <li>Gunakan kalkulator simulasi waris di menu materi untuk membantu perhitungan.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. MATERI INTERAKTIF VIEW -->
+                <section id="view-materi" class="view-section">
+                    <div class="card">
+                        <div class="card-header-title">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                            <span>Materi Pembelajaran Ilmu Mawaris</span>
+                        </div>
+                        
+                        <!-- Tabs Materi -->
+                        <div style="display:flex; gap:0.5rem; border-bottom:1px solid var(--glass-border); margin-bottom:1.5rem; overflow-x:auto;">
+                            <button class="btn" id="materi-tab-1" onclick="switchMateriTab(1)" style="border-radius:8px 8px 0 0; background:var(--primary); color:white;">1. Pengertian & Urgensi</button>
+                            <button class="btn" id="materi-tab-2" onclick="switchMateriTab(2)" style="border-radius:8px 8px 0 0; background:rgba(0,0,0,0.05); color:var(--text-main);">2. Rukun & Syarat Waris</button>
+                            <button class="btn" id="materi-tab-3" onclick="switchMateriTab(3)" style="border-radius:8px 8px 0 0; background:rgba(0,0,0,0.05); color:var(--text-main);">3. Ahli Waris & Bagian (Furudul Muqaddarah)</button>
+                            <button class="btn" id="materi-tab-4" onclick="switchMateriTab(4)" style="border-radius:8px 8px 0 0; background:rgba(0,0,0,0.05); color:var(--text-main);">4. Kalkulator Simulasi Waris</button>
+                        </div>
+
+                        <!-- Tab Content 1 -->
+                        <div id="materi-content-1">
+                            <h3 style="color:var(--primary); margin-bottom:0.5rem;">A. Pengertian Ilmu Mawaris (Faraidh)</h3>
+                            <p style="line-height:1.7; margin-bottom:1rem;">
+                                <strong>Ilmu Mawaris</strong> atau sering disebut <em>Ilmu Faraidh</em> adalah ilmu yang mempelajari tentang ketentuan-ketentuan pembagian harta peninggalan orang yang meninggal dunia (muwarrits) kepada ahli warisnya yang berhak menerima sesuai dengan syariat Islam.
+                            </p>
+                            <h3 style="color:var(--primary); margin-bottom:0.5rem;">B. Urgensi Mempelajari Ilmu Mawaris</h3>
+                            <p style="line-height:1.7; margin-bottom:1rem;">
+                                Rasulullah SAW sangat menekankan pentingnya mempelajari ilmu faraidh. Dalam hadis riwayat Ibn Majah dan Daraqutni, Rasulullah SAW bersabda: <em>"Pelajarilah ilmu faraidh dan ajarkanlah kepada manusia, karena ilmu faraidh adalah separuh ilmu, dan ilmu itulah yang pertama kali akan dicabut dari umatku."</em>
+                            </p>
+                            <div style="background:rgba(245, 158, 11, 0.1); border-left:4px solid var(--accent); padding:1rem; border-radius:8px;">
+                                <strong>Hikmah Hukum Waris Islam:</strong> Menghindari perselisihan antar keluarga, menjamin keadilan pembagian berdasarkan beban tanggung jawab, serta melindungi hak-hak ahli waris yang lemah.
+                            </div>
+                        </div>
+
+                        <!-- Tab Content 2 -->
+                        <div id="materi-content-2" style="display:none;">
+                            <h3 style="color:var(--primary); margin-bottom:0.5rem;">Rukun dan Syarat Pewarisan</h3>
+                            <div class="grid-2">
+                                <div style="background:rgba(30, 58, 138, 0.05); padding:1.25rem; border-radius:12px;">
+                                    <h4 style="color:var(--primary);"><i class="fa-solid fa-list-ol"></i> Rukun Waris</h4>
+                                    <ol style="margin-left:1.25rem; margin-top:0.5rem; line-height:1.6;">
+                                        <li><strong>Muwarrits:</strong> Orang yang meninggal dunia dan meninggalkan harta.</li>
+                                        <li><strong>Mauruts:</strong> Harta peninggalan yang telah dibersihkan dari hutang & wasiat.</li>
+                                        <li><strong>Warits (Ahli Waris):</strong> Orang yang berhak menerima warisan karena adanya hubungan kekerabatan atau pernikahan.</li>
+                                    </ol>
+                                </div>
+                                <div style="background:rgba(16, 185, 129, 0.05); padding:1.25rem; border-radius:12px;">
+                                    <h4 style="color:var(--success);"><i class="fa-solid fa-circle-check"></i> Hak Sebelum Waris Dibagi</h4>
+                                    <ol style="margin-left:1.25rem; margin-top:0.5rem; line-height:1.6;">
+                                        <li>Biaya pengurusan jenazah (Tajhiz al-Janazah).</li>
+                                        <li>Pelunasan hutang muwarrits.</li>
+                                        <li>Pelaksanaan wasiat (maksimal 1/3 dari total harta).</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content 3 -->
+                        <div id="materi-content-3" style="display:none;">
+                            <h3 style="color:var(--primary); margin-bottom:0.5rem;">Bagian-Bagian Ahli Waris (Al-Furudul Muqaddarah)</h3>
+                            <p style="margin-bottom:1rem;">Bagian pasti yang telah ditetapkan Al-Qur'an terdiri dari 6 bagian utama:</p>
+                            <div class="grid-3">
+                                <div style="border:1px solid var(--glass-border); padding:1rem; border-radius:8px; text-align:center;">
+                                    <h2 style="color:var(--accent);">1/2</h2>
+                                    <p style="font-size:0.85rem;">Suami (jika tidak ada anak), Anak Perempuan tunggal, Cucu perempuan dari anak laki-laki.</p>
+                                </div>
+                                <div style="border:1px solid var(--glass-border); padding:1rem; border-radius:8px; text-align:center;">
+                                    <h2 style="color:var(--accent);">1/4</h2>
+                                    <p style="font-size:0.85rem;">Suami (jika ada anak), Istri (jika tidak ada anak).</p>
+                                </div>
+                                <div style="border:1px solid var(--glass-border); padding:1rem; border-radius:8px; text-align:center;">
+                                    <h2 style="color:var(--accent);">1/8</h2>
+                                    <p style="font-size:0.85rem;">Istri (jika ada anak/cucu dari anak laki-laki).</p>
+                                </div>
+                                <div style="border:1px solid var(--glass-border); padding:1rem; border-radius:8px; text-align:center;">
+                                    <h2 style="color:var(--accent);">2/3</h2>
+                                    <p style="font-size:0.85rem;">Dua anak perempuan atau lebih (jika tidak ada anak laki-laki).</p>
+                                </div>
+                                <div style="border:1px solid var(--glass-border); padding:1rem; border-radius:8px; text-align:center;">
+                                    <h2 style="color:var(--accent);">1/3</h2>
+                                    <p style="font-size:0.85rem;">Ibu (jika tidak ada anak/dua saudara atau lebih).</p>
+                                </div>
+                                <div style="border:1px solid var(--glass-border); padding:1rem; border-radius:8px; text-align:center;">
+                                    <h2 style="color:var(--accent);">1/6</h2>
+                                    <p style="font-size:0.85rem;">Bapak/Ibu/Kakek (jika ada anak/cucu).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content 4: Interaktif Calculator -->
+                        <div id="materi-content-4" style="display:none;">
+                            <h3><i class="fa-solid fa-calculator"></i> Simulasi Perhitungan Waris Sederhana</h3>
+                            <div class="calc-box">
+                                <div class="form-group">
+                                    <label>Total Harta Peninggalan Bersih (Rp):</label>
+                                    <input type="number" id="calc-harta" class="form-control" value="120000000" style="color:var(--text-main);">
+                                </div>
+                                <div class="form-group">
+                                    <label>Komposisi Ahli Waris Meninggal:</label>
+                                    <select id="calc-kasus" class="form-control" style="color:var(--text-main);">
+                                        <option value="1">Meninggalkan: Istri, 1 Anak Laki-laki, 1 Anak Perempuan</option>
+                                        <option value="2">Meninggalkan: Suami dan 1 Anak Perempuan</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-accent" onclick="hitungkanWaris()"><i class="fa-solid fa-calculator"></i> Hitung Pembagian</button>
+                                
+                                <div id="calc-result" style="margin-top:1rem; display:none; padding:1rem; background:var(--card-bg); border-radius:8px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. GAME VIEW (Quiz 5 Level) -->
+                <section id="view-game" class="view-section">
+                    <div class="card">
+                        <div class="card-header-title">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>Quiz Game Mawaris (5 Level Tantangan)</span>
+                        </div>
+
+                        <!-- Level Selector -->
+                        <div class="level-badges">
+                            <div class="level-badge active" id="lvl-badge-1" onclick="selectGameLevel(1)">Level 1</div>
+                            <div class="level-badge locked" id="lvl-badge-2" onclick="selectGameLevel(2)">Level 2 <i class="fa-solid fa-lock"></i></div>
+                            <div class="level-badge locked" id="lvl-badge-3" onclick="selectGameLevel(3)">Level 3 <i class="fa-solid fa-lock"></i></div>
+                            <div class="level-badge locked" id="lvl-badge-4" onclick="selectGameLevel(4)">Level 4 <i class="fa-solid fa-lock"></i></div>
+                            <div class="level-badge locked" id="lvl-badge-5" onclick="selectGameLevel(5)">Level 5 <i class="fa-solid fa-lock"></i></div>
+                        </div>
+
+                        <div id="game-container">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                                <h4>Level <span id="game-current-level">1</span>: <span id="game-level-title">Konsep Dasar</span></h4>
+                                <div class="quiz-timer"><i class="fa-solid fa-star"></i> Skor: <span id="game-score">0</span></div>
+                            </div>
+                            <div id="game-question-box">
+                                <p id="game-question-text" style="font-size:1.05rem; font-weight:500; margin-bottom:1.25rem;"></p>
+                                <div id="game-options-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. LATIHAN VIEW -->
+                <section id="view-latihan" class="view-section">
+                    <div class="card">
+                        <div class="card-header-title">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Latihan Soal Mawaris (10 Soal)</span>
+                        </div>
+                        <div id="latihan-quiz-box">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. EVALUASI VIEW -->
+                <section id="view-evaluasi" class="view-section">
+                    <div class="card">
+                        <div class="card-header-title" style="justify-content:space-between;">
+                            <div style="display:flex; align-items:center; gap:0.75rem;">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                                <span>Evaluasi Pembelajaran (10 Soal)</span>
+                            </div>
+                            <div class="quiz-timer" id="eval-timer-box">
+                                <i class="fa-solid fa-clock"></i> <span id="eval-timer">10:00</span>
+                            </div>
+                        </div>
+                        <div id="evaluasi-intro">
+                            <p style="margin-bottom:1rem;">Evaluasi ini bertujuan untuk mengukur tingkat pemahaman akhir Anda terhadap materi Ilmu Mawaris. Terdiri dari 10 soal pilihan ganda dengan timer durasi 10 menit.</p>
+                            <button class="btn btn-accent" onclick="startEvaluasi()"><i class="fa-solid fa-play"></i> Mulai Evaluasi Sekarang</button>
+                        </div>
+                        <div id="evaluasi-quiz-box" style="display:none;">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. RINGKASAN VIEW -->
+                <section id="view-ringkasan" class="view-section">
+                    <div class="card">
+                        <div class="card-header-title">
+                            <i class="fa-solid fa-file-contract"></i>
+                            <span>Ringkasan Materi Mawaris</span>
+                        </div>
+                        <div style="line-height:1.8;">
+                            <ul style="margin-left:1.25rem;">
+                                <li><strong>Ilmu Mawaris (Faraidh)</strong> mengatur pembagian harta peninggalan jenazah secara adil berdasarkan ketentuan Al-Qur'an (QS. An-Nisa: 11, 12, 176).</li>
+                                <li><strong>Sebelum harta dibagi</strong>, wajib diselesaikan biaya pemulasaraan jenazah, pelunasan hutang, dan eksekusi wasiat (maksimal 1/3).</li>
+                                <li><strong>Rukun Waris:</strong> Muwarrits (yang meninggal), Mauruts (harta), dan Warits (ahli waris).</li>
+                                <li><strong>Ahli Waris Utama:</strong> Anak laki-laki/perempuan, Ayah, Ibu, Suami/Istri tidak pernah gugur hak warisnya (tidak terhijab).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. REFERENSI VIEW -->
+                <section id="view-referensi" class="view-section">
+                    <div class="card">
+                        <div class="card-header-title">
+                            <i class="fa-solid fa-bookmark"></i>
+                            <span>Referensi & Sumber Rujukan Valid</span>
+                        </div>
+                        <ul style="list-style:none; line-height:2;">
+                            <li><i class="fa-solid fa-book" style="color:var(--primary);"></i> Al-Qur'anul Karim (QS. An-Nisa: 7, 11, 12, 176).</li>
+                            <li><i class="fa-solid fa-book" style="color:var(--primary);"></i> Buku Teks PAI dan Budi Pekerti SMA/SMK Kelas XII, Kementerian Pendidikan dan Kebudayaan RI.</li>
+                            <li><i class="fa-solid fa-book" style="color:var(--primary);"></i> Kitab <em>Fiqih As-Sunnah</em> karya Sayyid Sabiq (Bab Mawaris).</li>
+                            <li><i class="fa-solid fa-book" style="color:var(--primary);"></i> Compilation of Islamic Law (Kompilasi Hukum Islam / KHI di Indonesia).</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 9. PROFIL PENYUSUN VIEW -->
+                <section id="view-profil" class="view-section">
+                    <div class="card" style="text-align:center;">
+                        <div style="width:90px; height:90px; border-radius:50%; background:var(--primary); color:white; display:flex; align-items:center; justify-content:center; margin:0 auto 1rem auto; font-size:2.5rem;">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <h2 style="color:var(--primary);">MGMP PAI SMA/SMK Kabupaten Lumajang</h2>
+                        <p style="color:var(--text-muted); margin-bottom:1rem;">Instansi: Kabupaten Lumajang - Jawa Timur</p>
+                        <p style="max-width:600px; margin:0 auto; font-size:0.9rem; line-height:1.6;">
+                            Dikembangkan sebagai Media Pembelajaran Interaktif PAI dan Budi Pekerti Kelas XII Genap dengan topik Ilmu Mawaris untuk mendukung pembelajaran digital mandiri dan kolaboratif.
+                        </p>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            &copy; 2026 MGMP PAI SMA/SMK Kabupaten Lumajang. All Rights Reserved. Prepared for GitHub Pages.
+        </footer>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" onclick="scrollToTop()" title="Scroll to Top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <!-- Modal Popup Dynamic -->
+    <div class="modal-overlay" id="app-modal">
+        <div class="modal-body" id="modal-content">
+            <!-- Dynamically populated -->
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT CODE (FULL FUNCTIONALITY)
+         ========================================================================== -->
+    <script>
+        /* ==========================================================================
+           1. GLOBAL CONFIGURATION & STATE MANAGEMENT
+           ========================================================================== */
+        const SECRET_PIN = "123456"; // PIN Standar
+
+        let currentUser = {
+            name: "",
+            school: "",
+            isLoggedIn: false
+        };
+
+        let userProgress = {
+            materiVisited: [],
+            gameMaxLevelUnlocked: 1,
+            gameScore: 0,
+            latihanScore: 0,
+            evaluasiScore: 0,
+            overallProgress: 0
+        };
+
+        /* ==========================================================================
+           2. SOUND SYNTHESIZER (Web Audio API - No external audio assets needed)
+           ========================================================================== */
+        const AudioFX = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            playClick() {
+                this.init();
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(600, this.ctx.currentTime);
+                gain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.05);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.05);
+            },
+            playCorrect() {
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(now + 0.3);
+            },
+            playWrong() {
+                this.init();
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now); // A3
+                osc.frequency.setValueAtTime(180, now + 0.1);
+                gain.gain.setValueAtTime(0.1, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(now + 0.3);
+            }
+        };
+
+        /* ==========================================================================
+           3. DATA QUESTION BANK (GAME, LATIHAN, EVALUASI)
+           ========================================================================== */
+        
+        // Quiz Game Data (5 Levels)
+        const gameLevels = [
+            {
+                level: 1,
+                title: "Konsep Dasar Mawaris",
+                question: "Apa nama lain dari ilmu yang mempelajari tentang pembagian harta warisan dalam Islam?",
+                options: ["Ilmu Tajwid", "Ilmu Faraidh", "Ilmu Kalam", "Ilmu Usul Fikih"],
+                answer: 1
+            },
+            {
+                level: 2,
+                title: "Rukun Pewarisan",
+                question: "Manakah di bawah ini yang BUKAN termasuk rukun waris?",
+                options: ["Muwarrits", "Mauruts", "Warits", "Saksi Pernikahan"],
+                answer: 3
+            },
+            {
+                level: 3,
+                title: "Ketentuan Pengurusan Harta",
+                question: "Sebelum harta waris dibagi kepada ahli waris, hal pertama yang wajib diselesaikan adalah...",
+                options: ["Membagi sama rata", "Biaya pengurusan jenazah & hutang", "Membeli aset baru", "Mengadakan selamatan"],
+                answer: 1
+            },
+            {
+                level: 4,
+                title: "Bagian Ahli Waris Utama",
+                question: "Berapa bagian seorang istri apabila suami yang meninggal dunia memiliki anak?",
+                options: ["1/2", "1/4", "1/8", "2/3"],
+                answer: 2
+            },
+            {
+                level: 5,
+                title: "Asabah (Penerima Sisa)",
+                question: "Ahli waris yang menerima sisa harta warisan setelah dibagi kepada dzawil furud disebut...",
+                options: ["Asabah", "Muqaddarah", "Hijab Nuqsan", "Mahjub"],
+                answer: 0
+            }
+        ];
+
+        // Latihan Data (10 Questions)
+        const latihanQuestions = [
+            { q: "Hukum mempelajari ilmu mawaris bagi umat Islam adalah...", opt: ["Fardhu 'Ain", "Fardhu Kifayah", "Sunnah Muakkad", "Mubah"], ans: 1 },
+            { q: "Surah dalam Al-Qur'an yang rinci menjelaskan bagian-bagian waris adalah...", opt: ["QS. Al-Baqarah", "QS. An-Nisa", "QS. Al-Ma'idah", "QS. At-Tawbah"], ans: 1 },
+            { q: "Suami mendapat bagian 1/2 dari harta peninggalan istri apabila...", opt: ["Istri tidak memiliki anak", "Istri memiliki 2 anak", "Istri memiliki cucu", "Istri berhutang"], ans: 0 },
+            { q: "Ibu mendapat bagian 1/6 dari harta peninggalan anaknya apabila...", opt: ["Anak tidak punya saudara", "Anak tidak punya keturunan", "Anak yang meninggal memiliki anak/cucu", "Anak belum menikah"], ans: 2 },
+            { q: "Berapa maksimal batas jumlah wasiat yang boleh dikeluarkan dari total harta waris?", opt: ["1/2", "1/3", "1/4", "2/3"], ans: 1 },
+            { q: "Seorang ahli waris terhalang menerima warisan karena membunuh muwarrits. Hal ini dinamakan...", opt: ["Mani'ul irsi (Penghalang Waris)", "Hijab Nuqsan", "Asabah", "Muqaddarah"], ans: 0 },
+            { q: "Apabila ahli waris terdiri dari 2 anak perempuan (tanpa anak laki-laki), bagian mereka adalah...", opt: ["1/2", "1/3", "2/3", "3/4"], ans: 2 },
+            { q: "Pengertian 'Hijab Hirman' dalam hukum waris Islam adalah...", opt: ["Pengurangan bagian waris", "Terhalang total dari penerimaan waris", "Penambahan bagian waris", "Penerima sisa harta"], ans: 1 },
+            { q: "Berikut ini yang BUKAN merupakan sebab-sebab seseorang mendapatkan warisan adalah...", opt: ["Hubungan Pernikahan", "Hubungan Nasab/Kekerabatan", "Hubungan Kawan Dekat", "Hubungan Wala (Memerdekakan Budak)"], ans: 2 },
+            { q: "Anak laki-laki dalam pembagian waris bertindak sebagai...", opt: ["Dzawil Furud", "Asabah binafsihi", "Mahjub", "Asabah bil gair"], ans: 1 }
+        ];
+
+        // Evaluasi Data (10 Questions)
+        const evaluasiQuestions = [ ...latihanQuestions ]; // Reusing validated sets
+
+        /* ==========================================================================
+           4. CORE APP INITIALIZATION & LOCALSTORAGE
+           ========================================================================== */
+        document.addEventListener("DOMContentLoaded", () => {
+            loadLocalStorage();
+            setupEventListeners();
+            initLatihan();
+        });
+
+        function loadLocalStorage() {
+            const savedUser = localStorage.getItem("mawaris_user");
+            const savedProgress = localStorage.getItem("mawaris_progress");
+
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                if (currentUser.isLoggedIn) {
+                    document.getElementById("login-screen").style.display = "none";
+                    document.getElementById("app-container").style.display = "flex";
+                    document.getElementById("user-display-name").innerText = currentUser.name;
+                }
+            }
+
+            if (savedProgress) {
+                userProgress = JSON.parse(savedProgress);
+                updateProgressBarUI();
+                document.getElementById("dashboard-high-score").innerText = userProgress.evaluasiScore + " / 100";
+            }
+        }
+
+        function saveLocalStorage() {
+            localStorage.setItem("mawaris_user", JSON.stringify(currentUser));
+            localStorage.setItem("mawaris_progress", JSON.stringify(userProgress));
+        }
+
+        /* ==========================================================================
+           5. AUTHENTICATION (LOGIN PIN) LOGIC
+           ========================================================================== */
+        function handleLogin(e) {
+            e.preventDefault();
+            AudioFX.playClick();
+
+            const name = document.getElementById("login-name").value.trim();
+            const school = document.getElementById("login-school").value.trim();
+            const pin = document.getElementById("login-pin").value.trim();
+
+            if (pin !== SECRET_PIN) {
+                AudioFX.playWrong();
+                showToast("PIN Akses Salah! Gunakan PIN Standar: 123456", "danger");
+                return;
+            }
+
+            currentUser = { name, school, isLoggedIn: true };
+            saveLocalStorage();
+
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("app-container").style.display = "flex";
+            document.getElementById("user-display-name").innerText = name;
+
+            showToast(`Selamat Datang, ${name}!`, "success");
+            triggerConfetti();
+        }
+
+        /* ==========================================================================
+           6. NAVIGATION & UI CONTROLLERS
+           ========================================================================== */
+        function navigateTo(viewId) {
+            AudioFX.playClick();
+
+            // Hide all sections
+            document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+            
+            // Show target section
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.add("active");
+
+            // Update Breadcrumb
+            document.getElementById("bc-current").innerText = viewId.charAt(0).toUpperCase() + viewId.slice(1);
+
+            // Update Sidebar Link Active State
+            document.querySelectorAll(".sidebar-menu li a").forEach(a => {
+                a.classList.remove("active");
+                if (a.getAttribute("onclick").includes(viewId)) {
+                    a.classList.add("active");
+                }
+            });
+
+            // Track progress
+            if (!userProgress.materiVisited.includes(viewId)) {
+                userProgress.materiVisited.push(viewId);
+                calculateOverallProgress();
+            }
+
+            // Close sidebar on mobile after navigation
+            if (window.innerWidth <= 768) {
+                document.getElementById("sidebar").classList.add("collapsed");
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleSidebar() {
+            AudioFX.playClick();
+            document.getElementById("sidebar").classList.toggle("collapsed");
+        }
+
+        function toggleTheme() {
+            AudioFX.playClick();
+            const body = document.body;
+            const icon = document.getElementById("theme-icon");
+            
+            if (body.getAttribute("data-theme") === "dark") {
+                body.removeAttribute("data-theme");
+                icon.className = "fa-solid fa-moon";
+            } else {
+                body.setAttribute("data-theme", "dark");
+                icon.className = "fa-solid fa-sun";
+            }
+        }
+
+        function calculateOverallProgress() {
+            const totalSections = 9;
+            const visitedCount = userProgress.materiVisited.length;
+            const percentage = Math.min(Math.round((visitedCount / totalSections) * 100), 100);
+            
+            userProgress.overallProgress = percentage;
+            saveLocalStorage();
+            updateProgressBarUI();
+        }
+
+        function updateProgressBarUI() {
+            document.getElementById("progress-bar").style.width = `${userProgress.overallProgress}%`;
+            document.getElementById("progress-percentage").innerText = `${userProgress.overallProgress}%`;
+        }
+
+        /* ==========================================================================
+           7. MATERI INTERACTIVE TABS & CALCULATOR
+           ========================================================================== */
+        function switchMateriTab(tabIndex) {
+            AudioFX.playClick();
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`materi-content-${i}`).style.display = (i === tabIndex) ? "block" : "none";
+                const btn = document.getElementById(`materi-tab-${i}`);
+                if (i === tabIndex) {
+                    btn.style.background = "var(--primary)";
+                    btn.style.color = "white";
+                } else {
+                    btn.style.background = "rgba(0,0,0,0.05)";
+                    btn.style.color = "var(--text-main)";
+                }
+            }
+        }
+
+        function hitungkanWaris() {
+            AudioFX.playClick();
+            const harta = parseFloat(document.getElementById("calc-harta").value);
+            const kasus = document.getElementById("calc-kasus").value;
+            const resultBox = document.getElementById("calc-result");
+
+            if (isNaN(harta) || harta <= 0) {
+                showToast("Masukkan nominal harta yang valid!", "warning");
+                return;
+            }
+
+            let html = `<h4>Hasil Perhitungan:</h4><hr style="margin:0.5rem 0;">`;
+
+            if (kasus === "1") {
+                // Istri = 1/8, Sisa (7/8) dibagi Anak Laki (2 bagian) & Anak Perempuan (1 bagian) -> Total 3 bagian
+                const istri = harta * (1/8);
+                const sisa = harta - istri;
+                const anakLaki = sisa * (2/3);
+                const anakPerempuan = sisa * (1/3);
+
+                html += `
+                    <p>• <strong>Istri (1/8):</strong> Rp ${istri.toLocaleString('id-ID')}</p>
+                    <p>• <strong>1 Anak Laki-laki (Asabah 2 Share):</strong> Rp ${anakLaki.toLocaleString('id-ID')}</p>
+                    <p>• <strong>1 Anak Perempuan (Asabah 1 Share):</strong> Rp ${anakPerempuan.toLocaleString('id-ID')}</p>
+                `;
+            } else {
+                // Suami = 1/4, 1 Anak Perempuan = 1/2, Sisa Rad
+                const suami = harta * (1/4);
+                const anakP = harta * (1/2);
+                const sisa = harta - (suami + anakP);
+
+                html += `
+                    <p>• <strong>Suami (1/4):</strong> Rp ${suami.toLocaleString('id-ID')}</p>
+                    <p>• <strong>Anak Perempuan (1/2):</strong> Rp ${anakP.toLocaleString('id-ID')}</p>
+                    <p>• <strong>Sisa Harta (Baitul Mal / Rad):</strong> Rp ${sisa.toLocaleString('id-ID')}</p>
+                `;
+            }
+
+            resultBox.innerHTML = html;
+            resultBox.style.display = "block";
+        }
+
+        /* ==========================================================================
+           8. QUIZ GAME CONTROLLER (5 LEVELS)
+           ========================================================================== */
+        let currentGameLevel = 1;
+
+        function loadGameQuestion() {
+            const levelData = gameLevels.find(l => l.level === currentGameLevel);
+            if (!levelData) return;
+
+            document.getElementById("game-current-level").innerText = levelData.level;
+            document.getElementById("game-level-title").innerText = levelData.title;
+            document.getElementById("game-question-text").innerText = levelData.question;
+
+            const optContainer = document.getElementById("game-options-container");
+            optContainer.innerHTML = "";
+
+            levelData.options.forEach((opt, idx) => {
+                const optDiv = document.createElement("div");
+                optDiv.className = "quiz-option";
+                optDiv.innerText = opt;
+                optDiv.onclick = () => checkGameAnswer(idx, levelData.answer);
+                optContainer.appendChild(optDiv);
+            });
+        }
+
+        function checkGameAnswer(selected, correct) {
+            const options = document.querySelectorAll("#game-options-container .quiz-option");
+            options.forEach(opt => opt.style.pointerEvents = "none");
+
+            if (selected === correct) {
+                AudioFX.playCorrect();
+                options[selected].classList.add("correct");
+                userProgress.gameScore += 20;
+                document.getElementById("game-score").innerText = userProgress.gameScore;
+
+                if (currentGameLevel < 5) {
+                    userProgress.gameMaxLevelUnlocked = Math.max(userProgress.gameMaxLevelUnlocked, currentGameLevel + 1);
+                    updateGameBadges();
+                    showToast(`Benar! Level ${currentGameLevel + 1} Terbuka!`, "success");
+                } else {
+                    triggerConfetti();
+                    showModal("Selamat! 🎉", "Anda telah menyelesaikan seluruh 5 Level Quiz Game Mawaris!");
+                }
+            } else {
+                AudioFX.playWrong();
+                options[selected].classList.add("incorrect");
+                options[correct].classList.add("correct");
+                showToast("Jawaban Kurang Tepat, Coba Lagi!", "danger");
+            }
+            saveLocalStorage();
+        }
+
+        function selectGameLevel(lvl) {
+            AudioFX.playClick();
+            if (lvl > userProgress.gameMaxLevelUnlocked) {
+                showToast("Selesaikan level sebelumnya untuk membuka!", "warning");
+                return;
+            }
+            currentGameLevel = lvl;
+            updateGameBadges();
+            loadGameQuestion();
+        }
+
+        function updateGameBadges() {
+            for (let i = 1; i <= 5; i++) {
+                const badge = document.getElementById(`lvl-badge-${i}`);
+                if (i <= userProgress.gameMaxLevelUnlocked) {
+                    badge.classList.remove("locked");
+                    badge.innerHTML = `Level ${i}`;
+                } else {
+                    badge.classList.add("locked");
+                    badge.innerHTML = `Level ${i} <i class="fa-solid fa-lock"></i>`;
+                }
+                badge.classList.toggle("active", i === currentGameLevel);
+            }
+        }
+
+        /* ==========================================================================
+           9. LATIHAN & EVALUASI CONTROLLER
+           ========================================================================== */
+        function initLatihan() {
+            const container = document.getElementById("latihan-quiz-box");
+            container.innerHTML = "";
+
+            latihanQuestions.forEach((q, idx) => {
+                const qBox = document.createElement("div");
+                qBox.style.marginBottom = "1.5rem";
+                qBox.innerHTML = `<p style="font-weight:600; margin-bottom:0.5rem;">${idx + 1}. ${q.q}</p>`;
+
+                q.opt.forEach((o, oIdx) => {
+                    const opt = document.createElement("div");
+                    opt.className = "quiz-option";
+                    opt.innerText = o;
+                    opt.onclick = () => {
+                        AudioFX.playClick();
+                        qBox.querySelectorAll(".quiz-option").forEach(el => el.classList.remove("selected"));
+                        opt.classList.add("selected");
+                    };
+                    qBox.appendChild(opt);
+                });
+                container.appendChild(qBox);
+            });
+
+            loadGameQuestion();
+        }
+
+        let evalTimerInterval = null;
+
+        function startEvaluasi() {
+            AudioFX.playClick();
+            document.getElementById("evaluasi-intro").style.display = "none";
+            
+            const container = document.getElementById("evaluasi-quiz-box");
+            container.style.display = "block";
+            container.innerHTML = "";
+
+            evaluasiQuestions.forEach((q, idx) => {
+                const qBox = document.createElement("div");
+                qBox.style.marginBottom = "1.5rem";
+                qBox.innerHTML = `<p style="font-weight:600; margin-bottom:0.5rem;">${idx + 1}. ${q.q}</p>`;
+
+                q.opt.forEach((o, oIdx) => {
+                    const opt = document.createElement("div");
+                    opt.className = "quiz-option";
+                    opt.dataset.qidx = idx;
+                    opt.dataset.oidx = oIdx;
+                    opt.innerText = o;
+                    opt.onclick = function() {
+                        AudioFX.playClick();
+                        qBox.querySelectorAll(".quiz-option").forEach(el => el.classList.remove("selected"));
+                        this.classList.add("selected");
+                    };
+                    qBox.appendChild(opt);
+                });
+                container.appendChild(qBox);
+            });
+
+            const submitBtn = document.createElement("button");
+            submitBtn.className = "btn btn-accent";
+            submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Kirim Evaluasi`;
+            submitBtn.onclick = submitEvaluasi;
+            container.appendChild(submitBtn);
+
+            // Timer 10 Menit
+            let timeLeft = 600;
+            evalTimerInterval = setInterval(() => {
+                timeLeft--;
+                const min = Math.floor(timeLeft / 60);
+                const sec = timeLeft % 60;
+                document.getElementById("eval-timer").innerText = `${min}:${sec < 10 ? '0' : ''}${sec}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(evalTimerInterval);
+                    submitEvaluasi();
+                }
+            }, 1000);
+        }
+
+        function submitEvaluasi() {
+            clearInterval(evalTimerInterval);
+            let score = 0;
+
+            evaluasiQuestions.forEach((q, idx) => {
+                const selected = document.querySelector(`.quiz-option.selected[data-qidx="${idx}"]`);
+                if (selected && parseInt(selected.dataset.oidx) === q.ans) {
+                    score += 10;
+                }
+            });
+
+            userProgress.evaluasiScore = score;
+            saveLocalStorage();
+
+            document.getElementById("dashboard-high-score").innerText = `${score} / 100`;
+
+            if (score >= 70) {
+                AudioFX.playCorrect();
+                triggerConfetti();
+                showModal("Evaluasi Selesai! 🎉", `Selamat, nilai Anda: <strong>${score} / 100</strong>. Anda dinyatakan TUNTAS!`);
+            } else {
+                AudioFX.playWrong();
+                showModal("Evaluasi Selesai", `Nilai Anda: <strong>${score} / 100</strong>. Silakan pelajari kembali materi dan ulang evaluasi.`);
+            }
+        }
+
+        /* ==========================================================================
+           10. UTILITIES (TOAST, MODAL, CONFETTI, SCROLL)
+           ========================================================================== */
+        function showToast(msg, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-info"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        function showModal(title, content) {
+            const modal = document.getElementById("app-modal");
+            const body = document.getElementById("modal-content");
+
+            body.innerHTML = `
+                <h2 style="color:var(--primary); margin-bottom:0.5rem;">${title}</h2>
+                <p style="margin-bottom:1.5rem;">${content}</p>
+                <button class="btn btn-accent" onclick="closeModal()">Tutup</button>
+            `;
+            modal.classList.add("active");
+        }
+
+        function closeModal() {
+            AudioFX.playClick();
+            document.getElementById("app-modal").classList.remove("active");
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        function setupEventListeners() {
+            window.addEventListener("scroll", () => {
+                const btn = document.getElementById("scroll-to-top");
+                if (window.scrollY > 300) {
+                    btn.classList.add("visible");
+                } else {
+                    btn.classList.remove("visible");
+                }
+            });
+        }
+
+        function scrollToTop() {
+            AudioFX.playClick();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+</body>
+</html>
